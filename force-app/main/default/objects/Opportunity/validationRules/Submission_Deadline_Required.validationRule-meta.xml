@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Submission_Deadline_Required</fullName>
+    <active>true</active>
+    <description>Requires Submission Deadline to be populated before a Proposal can advance past In Progress.</description>
+    <errorConditionFormula>AND(
+    RecordType.DeveloperName = &apos;Proposal&apos;,
+    NOT(
+        OR(
+            ISPICKVAL(StageName, &quot;New&quot;),
+            ISPICKVAL(StageName, &quot;In Progress&quot;)
+        )
+    ),
+    ISBLANK(Submission_Deadline__c)
+)</errorConditionFormula>
+    <errorMessage>Submission Deadline is required before a Proposal can advance past In Progress.</errorMessage>
+</ValidationRule>

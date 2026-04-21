@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Loss_Reason_Required</fullName>
+    <active>true</active>
+    <description>Requires Loss Reason to be selected when Stage is Closed Lost, Outcome Unknown, or Declined on Pitch or Proposal records.</description>
+    <errorConditionFormula>AND(
+    RecordType.DeveloperName = &apos;Proposal&apos;,
+    OR(
+        ISPICKVAL(StageName, &quot;Closed Lost&quot;),
+        ISPICKVAL(StageName, &quot;Outcome Unknown&quot;),
+        ISPICKVAL(StageName, &quot;Declined&quot;)
+    ),
+    ISBLANK(TEXT(Loss_Reason__c))
+)</errorConditionFormula>
+    <errorMessage>Loss Reason is required when Stage is Closed Lost, Outcome Unknown, or Declined.</errorMessage>
+</ValidationRule>

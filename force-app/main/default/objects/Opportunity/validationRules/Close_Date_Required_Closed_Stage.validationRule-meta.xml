@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Close_Date_Required_Closed_Stage</fullName>
+    <active>true</active>
+    <description>Requires Close Date to be populated when Stage is a closed stage (Closed Won, Closed Lost, Outcome Unknown, or Declined) on Pitch or Proposal records.</description>
+    <errorConditionFormula>AND(
+    OR(
+        RecordType.DeveloperName = &apos;Pitch&apos;,
+        RecordType.DeveloperName = &apos;Proposal&apos;
+    ),
+    OR(
+        ISPICKVAL(StageName, &apos;Closed Won&apos;),
+        ISPICKVAL(StageName, &apos;Closed Lost&apos;),
+        ISPICKVAL(StageName, &apos;Outcome Unknown&apos;),
+        ISPICKVAL(StageName, &apos;Declined&apos;)
+    ),
+    ISBLANK(CloseDate)
+)</errorConditionFormula>
+    <errorMessage>Close Date is required before moving to a closed stage.</errorMessage>
+</ValidationRule>

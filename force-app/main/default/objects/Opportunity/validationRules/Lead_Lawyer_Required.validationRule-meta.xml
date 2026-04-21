@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Lawyer_Required</fullName>
+    <active>true</active>
+    <description>Requires Lead Lawyer (Lead Partner) to be populated on save for Pitch and Proposal record types.</description>
+    <errorConditionFormula>AND(
+    RecordType.DeveloperName = &apos;Proposal&apos;,
+    ISBLANK(Lead_Lawyer__c)
+)</errorConditionFormula>
+    <errorMessage>Lead Partner is required before this record can be saved.</errorMessage>
+</ValidationRule>
