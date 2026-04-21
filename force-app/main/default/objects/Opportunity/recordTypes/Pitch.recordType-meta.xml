@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pitch</fullName>
+    <active>true</active>
+    <businessProcess>Pitch</businessProcess>
+    <description>Pitch to a prospective or existing client where specific work, services or capabilities are discussed.</description>
+    <label>Pitch</label>
+    <picklistValues>
+        <picklist>DeliveryInstallationStatus__c</picklist>
+        <values>
+            <fullName>Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In progress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yet to begin</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ForecastCategoryName</picklist>
+        <values>
+            <fullName>Best Case</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Omitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pipeline</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>LeadSource</picklist>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Phone Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchased List</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Web</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Loss_Reason__c</picklist>
+        <values>
+            <fullName>Client Chose to Keep Work In-House</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Conflicts or Capacity Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Firm Withdrew %2F Declined to Pursue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lack of Relevant Experience</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other %E2%80%94 See Notes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Price %2F Fees Too High</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Relationship with Incumbent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Team %2F Staffing Concerns</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unknown %2F Not Disclosed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Proposal_Type__c</picklist>
+        <values>
+            <fullName>Capabilities Statement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Full RFP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Panel Appointment</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Existing Customer - Downgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Existing Customer - Replacement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Existing Customer - Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Customer</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Win_Reason__c</picklist>
+        <values>
+            <fullName>Experience %2F Credentials</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fee Competitiveness</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incumbent Advantage Overcome</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other %E2%80%94 See Notes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Relationship-Driven Win</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Team Strength</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>clientverse__DB_Competitor__c</picklist>
+        <values>
+            <fullName>Competitor A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Competitor B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Competitor C</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>clientverse__Fee_Arrangement__c</picklist>
+        <values>
+            <fullName>Value_1</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>clientverse__Marketing_Involvement__c</picklist>
+        <values>
+            <fullName>Value_1</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>clientverse__RFP_Platform__c</picklist>
+        <values>
+            <fullName>Value_1</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+</RecordType>
