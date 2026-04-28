@@ -1,0 +1,35 @@
+<template>
+    <div class="container">
+        <div class="prompt">
+            <p class="heading">What would you like to create?</p>
+            <p class="subtext">
+                Select the type of record to create from this Opportunity.
+            </p>
+        </div>
+
+        <lightning-radio-group
+            name="pitchProposalType"
+            label="Type"
+            type="radio"
+            options={typeOptions}
+            value={selectedType}
+            onchange={handleTypeChange}
+            message-when-value-missing="Select Pitch or Proposal to continue."
+        >
+        </lightning-radio-group>
+
+        <template if:true={errorMessage}>
+            <div class="error-text">{errorMessage}</div>
+        </template>
+
+        <div class="actions">
+            <lightning-button
+                variant="brand"
+                label="Next"
+                onclick={handleNext}
+                disabled={isNextDisabled}
+            >
+            </lightning-button>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Loss_Reason__c</fullName>
+    <label>Loss Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Price / Fees Too High</fullName>
+                <default>false</default>
+                <label>Price / Fees Too High</label>
+            </value>
+            <value>
+                <fullName>Relationship with Incumbent</fullName>
+                <default>false</default>
+                <label>Relationship with Incumbent</label>
+            </value>
+            <value>
+                <fullName>Lack of Relevant Experience</fullName>
+                <default>false</default>
+                <label>Lack of Relevant Experience</label>
+            </value>
+            <value>
+                <fullName>Team / Staffing Concerns</fullName>
+                <default>false</default>
+                <label>Team / Staffing Concerns</label>
+            </value>
+            <value>
+                <fullName>Conflicts or Capacity Issues</fullName>
+                <default>false</default>
+                <label>Conflicts or Capacity Issues</label>
+            </value>
+            <value>
+                <fullName>Client Chose to Keep Work In-House</fullName>
+                <default>false</default>
+                <label>Client Chose to Keep Work In-House</label>
+            </value>
+            <value>
+                <fullName>Firm Withdrew / Declined to Pursue</fullName>
+                <default>false</default>
+                <label>Firm Withdrew / Declined to Pursue</label>
+            </value>
+            <value>
+                <fullName>Did Not Meet RFP Requirements</fullName>
+                <default>false</default>
+                <label>Did Not Meet RFP Requirements</label>
+            </value>
+            <value>
+                <fullName>Shortlisted but Not Selected</fullName>
+                <default>false</default>
+                <label>Shortlisted but Not Selected</label>
+            </value>
+            <value>
+                <fullName>Unknown / Not Disclosed</fullName>
+                <default>false</default>
+                <label>Unknown / Not Disclosed</label>
+            </value>
+            <value>
+                <fullName>Other — See Notes</fullName>
+                <default>false</default>
+                <label>Other — See Notes</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

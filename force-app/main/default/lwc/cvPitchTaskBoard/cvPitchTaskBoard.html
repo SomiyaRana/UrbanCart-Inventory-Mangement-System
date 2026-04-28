@@ -1,0 +1,227 @@
+<template>
+    <lightning-card title="Team Tasks" icon-name="standard:task2">
+        <!-- ✅ SUMMARY HEADER -->
+        <div class="slds-m-horizontal_medium slds-m-top_small slds-grid slds-gutters summary-grid">
+
+            <div class="slds-col slds-size_1-of-4">
+                <div class="summary-tile">
+                    <p class="slds-text-heading_large slds-text-align_center">{totalCount}</p>
+                    <p class="slds-text-body_small slds-text-align_center slds-text-color_weak">Total</p>
+                </div>
+            </div>
+
+            <div class="slds-col slds-size_1-of-4">
+                <div class="summary-tile summary-tile_completed">
+                    <p class="slds-text-heading_large slds-text-align_center">{completedCount}</p>
+                    <p class="slds-text-body_small slds-text-align_center slds-text-color_weak">Completed</p>
+                </div>
+            </div>
+
+            <div class="slds-col slds-size_1-of-4">
+                <div class="summary-tile summary-tile_overdue">
+                    <p class="slds-text-heading_large slds-text-align_center slds-text-color_error">{overdueCount}</p>
+                    <p class="slds-text-body_small slds-text-align_center slds-text-color_weak">Overdue</p>
+                </div>
+            </div>
+
+            <div class="slds-col slds-size_1-of-4">
+                <div class="summary-tile summary-tile_blocked">
+                    <p class="slds-text-heading_large slds-text-align_center slds-text-color_error">{blockedCount}</p>
+                    <p class="slds-text-body_small slds-text-align_center slds-text-color_weak">Blocked</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ✅ ADD TASK BUTTON -->
+        <div slot="actions">
+            <lightning-button label="Add Task" icon-name="utility:add" onclick={handleAddTaskClick}
+                disabled={isLoading}>
+            </lightning-button>
+        </div>
+
+        <!-- ✅ ADD TASK FORM -->
+        <template if:true={showAddForm}>
+            <div class="slds-m-around_medium slds-box slds-box_x-small add-task-form">
+
+                <h3 class="slds-text-heading_small slds-m-bottom_small">New Task</h3>
+
+                <lightning-input label="Task Name" value={newSubject} required onchange={handleSubjectChange}>
+                </lightning-input>
+
+                <div class="slds-m-top_small">
+                    <lightning-textarea label="Description" value={newDescription} onchange={handleDescriptionChange}>
+                    </lightning-textarea>
+                </div>
+
+                <div class="slds-m-top_small">
+                    <lightning-record-picker label="Assigned To" object-api-name="User" value={newOwnerId}
+                        onchange={handleOwnerChange}>
+                    </lightning-record-picker>
+                </div>
+
+                <div class="slds-grid slds-gutters slds-m-top_small">
+
+                    <div class="slds-col">
+                        <lightning-input type="date" label="Due Date" value={newDueDate} onchange={handleDueDateChange}>
+                        </lightning-input>
+                    </div>
+
+                    <div class="slds-col">
+                        <lightning-combobox label="Priority" value={newPriority} options={priorityOptions}
+                            onchange={handlePriorityChange}>
+                        </lightning-combobox>
+                    </div>
+
+                    <div class="slds-col">
+                        <lightning-combobox label="Status" value={newStatus} options={statusOptions}
+                            onchange={handleNewStatusChange}>
+                        </lightning-combobox>
+                    </div>
+
+                </div>
+
+                <div class="slds-m-top_small">
+
+                    <lightning-button label="Cancel" onclick={handleCancelAdd}>
+                    </lightning-button>
+
+                    <lightning-button variant="brand" class="slds-m-left_small" label="Save Task"
+                        onclick={handleSaveTask} disabled={isSaving}>
+                    </lightning-button>
+
+                </div>
+
+            </div>
+        </template>
+
+        <!-- ✅ TASK LIST -->
+        <div class="slds-m-around_medium">
+            <!-- ✅ EMPTY STATE -->
+            <template if:true={hasNoTasks}>
+                <div class="empty-state slds-m-top_medium">
+                    <lightning-icon icon-name="utility:task" size="medium" class="slds-m-bottom_small"></lightning-icon>
+
+                    <p class="slds-text-heading_small slds-m-top_small">
+                        No tasks available for this opportunity
+                    </p>
+
+                    <p class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small">
+                        Click "Add Task" to create a new one.
+                    </p>
+                </div>
+            </template>
+            <template for:each={taskGroups} for:item="group">
+                <div key={group.status} class="slds-m-bottom_medium">
+
+                    <div class="group-header slds-p-around_x-small">
+                        <lightning-badge label={group.headerLabel}></lightning-badge>
+                    </div>
+
+                    <template for:each={group.tasks} for:item="task">
+                        <div key={task.Id} class={task.rowClass}>
+
+                            <!-- ROW -->
+                            <div class="slds-grid slds-gutters slds-wrap slds-p-around_x-small task-row-inner">
+
+                                <!-- TASK NAME + EDIT -->
+                                <div class="slds-col slds-size_3-of-12">
+                                    <div class="slds-grid slds-align_absolute-center">
+
+                                        <a href="javascript:void(0)" data-id={task.Id} onclick={handleEditClick}
+                                            class="task-subject-link">
+                                            {task.Subject}
+                                        </a>
+
+                                        <lightning-button-icon icon-name="utility:edit" size="small"
+                                            class="slds-m-left_x-small edit-icon" data-id={task.Id}
+                                            onclick={handleEditClick}>
+                                        </lightning-button-icon>
+
+                                    </div>
+                                </div>
+
+                                <!-- OWNER -->
+                                <div class="slds-col slds-size_2-of-12">
+                                    {task.ownerName}
+                                </div>
+
+                                <!-- DATE -->
+                                <div class={task.dueDateClass}>
+                                    {task.activityDateDisplay}
+                                </div>
+
+                                <!-- PRIORITY -->
+                                <div class="slds-col slds-size_2-of-12">
+                                    {task.Priority}
+                                </div>
+
+                                <!-- STATUS -->
+                                <div class="slds-col slds-size_3-of-12">
+                                    <lightning-combobox value={task.Status} options={statusOptions} data-id={task.Id}
+                                        onchange={handleStatusChange}>
+                                    </lightning-combobox>
+                                </div>
+
+                            </div>
+
+                            <!-- ✅ BLOCKED REASON -->
+                            <template if:true={task.isBlocked}>
+                                <div class="slds-p-horizontal_medium slds-p-bottom_small blocked-reason-row">
+                                    <lightning-input label="Blocked Reason" value={task.Blocked_Reason__c}
+                                        data-id={task.Id} onchange={handleBlockedReasonChange}
+                                        onblur={handleBlockedReasonSave}>
+                                    </lightning-input>
+                                </div>
+                            </template>
+
+                            <!-- ✅ EDIT FORM -->
+                            <template if:true={task.isEditing}>
+                                <div class="slds-p-around_medium slds-box slds-box_x-small add-task-form">
+
+                                    <lightning-input label="Task Name" value={task.editSubject} data-id={task.Id}
+                                        onchange={handleEditChange}>
+                                    </lightning-input>
+
+                                    <div class="slds-grid slds-gutters slds-m-top_small">
+
+                                        <lightning-input type="date" label="Due Date" value={task.editDate}
+                                            data-id={task.Id} onchange={handleEditChange}>
+                                        </lightning-input>
+
+                                        <lightning-combobox label="Priority" value={task.editPriority}
+                                            options={priorityOptions} data-id={task.Id} onchange={handleEditChange}>
+                                        </lightning-combobox>
+
+                                    </div>
+
+                                    <template if:true={task.isBlocked}>
+                                        <div class="slds-m-top_small">
+                                            <lightning-input label="Blocked Reason" value={task.editBlockedReason}
+                                                data-id={task.Id} onchange={handleEditChange}>
+                                            </lightning-input>
+                                        </div>
+                                    </template>
+
+                                    <div class="slds-m-top_small">
+                                        <lightning-button label="Cancel" data-id={task.Id} onclick={handleEditCancel}>
+                                        </lightning-button>
+
+                                        <lightning-button variant="brand" class="slds-m-left_small" label="Save"
+                                            data-id={task.Id} onclick={handleEditSave}>
+                                        </lightning-button>
+                                    </div>
+
+                                </div>
+                            </template>
+
+                        </div>
+                    </template>
+
+                </div>
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>

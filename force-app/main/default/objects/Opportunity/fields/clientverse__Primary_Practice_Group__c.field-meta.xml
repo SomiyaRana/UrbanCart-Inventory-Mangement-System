@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>clientverse__Primary_Practice_Group__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <deprecated>false</deprecated>
+    <label>Primary Practice Group</label>
+    <referenceTo>clientverse__Classification__c</referenceTo>
+    <relationshipLabel>Opportunities (Primary Practice Group)</relationshipLabel>
+    <relationshipName>PrimaryPracticeGroupOpportunities</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

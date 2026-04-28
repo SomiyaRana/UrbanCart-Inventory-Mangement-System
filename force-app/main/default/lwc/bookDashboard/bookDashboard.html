@@ -1,0 +1,44 @@
+<template>
+    <div class="dashboard-container">
+
+        <h1 class="title"> Book Inventory Dashboard</h1>
+
+        <div class="card-container">
+
+            <!-- Total Books -->
+            <div class="card blue">
+                <div class="card-content">
+                    <div>
+                        <p class="label">Total Books</p>
+                        <h2 class="value">{totalBooks}</h2>
+                    </div>
+                    <div class="icon"></div>
+                </div>
+            </div>
+
+            <!-- Available Stock -->
+            <div class="card green">
+                <div class="card-content">
+                    <div>
+                        <p class="label">Available Stock</p>
+                        <h2 class="value">{totalStock}</h2>
+                    </div>
+                    <div class="icon"></div>
+                </div>
+            </div>
+
+            <!-- Total Sales -->
+            <div class="card purple">
+                <div class="card-content">
+                    <div>
+                        <p class="label">Total Sales</p>
+                        <h2 class="value">₹ {formattedSales}</h2>
+                    </div>
+                    <div class="icon"></div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</template>

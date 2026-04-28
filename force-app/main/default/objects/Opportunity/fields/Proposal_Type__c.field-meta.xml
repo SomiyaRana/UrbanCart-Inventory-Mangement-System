@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Proposal_Type__c</fullName>
+    <label>Proposal Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Full RFP</fullName>
+                <default>false</default>
+                <label>Full RFP</label>
+            </value>
+            <value>
+                <fullName>Capabilities Statement</fullName>
+                <default>false</default>
+                <label>Capabilities Statement</label>
+            </value>
+            <value>
+                <fullName>Panel Appointment</fullName>
+                <default>false</default>
+                <label>Panel Appointment</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

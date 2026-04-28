@@ -1,0 +1,67 @@
+.dashboard-container {
+    padding: 20px;
+}
+
+.title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* Layout stays same */
+.card-container {
+    display: flex;
+    gap: 20px;
+}
+
+/* Card base */
+.card {
+    flex: 1;
+    padding: 20px;
+    border-radius: 12px;
+    color: white;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Hover (same behavior, slightly smoother) */
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+/* ✅ Fixed balanced gradients (not faded, not too bright) */
+.blue {
+    background: #4a90e2;
+}
+
+.green {
+    background: #2ecc71;
+}
+
+.purple {
+    background: #8e63d3;
+}
+
+/* Content alignment */
+.card-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Text */
+.label {
+    font-size: 14px;
+    opacity: 0.95;
+}
+
+.value {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* Optional icon placeholder */
+.icon {
+    font-size: 40px;
+    opacity: 0.8;
+}

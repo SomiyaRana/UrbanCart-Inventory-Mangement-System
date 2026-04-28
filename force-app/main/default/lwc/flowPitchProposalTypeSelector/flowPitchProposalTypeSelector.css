@@ -1,0 +1,32 @@
+.container {
+    padding: 0.25rem 0 0;
+}
+
+.prompt {
+    margin-bottom: 1rem;
+}
+
+.heading {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+.subtext {
+    color: #444;
+    font-size: 1rem;
+    margin-bottom: 0;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+}
+
+.error-text {
+    color: #ba0517;
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+}

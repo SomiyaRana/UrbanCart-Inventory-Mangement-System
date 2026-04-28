@@ -1,0 +1,80 @@
+.header-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #f4f6f9;
+    border-radius: 10px;
+}
+
+.header-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1f3b5c;
+}
+
+.header-subtitle {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.icon-circle {
+    background: #e0f2ff;
+    padding: 12px;
+    border-radius: 50%;
+}
+
+.dashboard-container {
+    display: flex;
+    gap: 20px;
+}
+.card {
+    flex: 1;
+    padding: 20px;
+    border-radius: 12px;
+    background-color: #f4f6f9;
+    color: #333;
+    text-align: left;
+    border: 2px solid transparent;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* TEXT */
+.card p {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.card h1 {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+/* 🔵 BLUE CARD */
+.blue {
+    background-color: #bcd6f9;
+}
+.blue:hover {
+    background-color: #97c2f9;
+    border-color: #75afff;
+}
+
+/* 🟢 GREEN CARD */
+.green {
+    background-color: #b8f5cb;
+}
+.green:hover {
+    background-color: #99dbaa;
+    border-color: #64df81;
+}
+
+/* 🔴 RED CARD */
+.red {
+    background-color: #fed1d1;
+}
+.red:hover {
+    background-color: #fcbebe;
+    border-color: #f7a7a6;
+}
