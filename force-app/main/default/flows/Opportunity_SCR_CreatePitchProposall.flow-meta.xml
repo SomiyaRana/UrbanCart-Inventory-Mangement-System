@@ -704,7 +704,7 @@
         <allowPause>true</allowPause>
         <fields>
             <name>errorMessage</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(208, 16, 16); font-size: 18px;&quot;&gt;Error Occured during execution: {!$Flow.FaultMessage}&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 18px; color: rgb(208, 16, 16);&quot;&gt;Error Occurred during execution: {!$Flow.FaultMessage}&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
             <styleProperties>
                 <verticalAlignment>
@@ -1693,7 +1693,7 @@
             <inputParameters>
                 <name>label</name>
                 <value>
-                    <stringValue>Data Table</stringValue>
+                    <stringValue>Team Members Summary</stringValue>
                 </value>
             </inputParameters>
             <inputParameters>
@@ -1786,7 +1786,7 @@
             <targetReference>DEC_HasRecordId</targetReference>
         </connector>
     </start>
-    <status>Draft</status>
+    <status>Obsolete</status>
     <variables>
         <name>recordId</name>
         <dataType>String</dataType>
